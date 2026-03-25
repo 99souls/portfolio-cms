@@ -171,8 +171,8 @@ const baseStyles = `
   --line: #d4dde8;
   --accent: #1f5c87;
   --accent-strong: #0f3c59;
-  --danger: #9f1d1d;
-  --danger-bg: #fae8e8;
+  --danger: #c41c1c;
+  --danger-bg: #fce8e8;
   --focus: #0b84ff;
   --radius-lg: 16px;
   --radius-md: 12px;
@@ -246,7 +246,8 @@ summary:focus-visible {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: clamp(0.95rem, 2vw, 1.5rem);
-  box-shadow: 0 16px 32px rgba(14, 28, 45, 0.08);
+  box-shadow: 0 1px 3px rgba(14, 28, 45, 0.06), 0 8px 24px rgba(14, 28, 45, 0.08);
+  transition: box-shadow 200ms ease, transform 200ms ease;
 }
 
 .page-header {
@@ -258,20 +259,23 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  line-height: 1.15;
-  letter-spacing: 0.01em;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 600;
 }
 
 h1 {
-  font-size: clamp(1.9rem, 4.7vw, 3.2rem);
+  font-size: clamp(2.0rem, 5.2vw, 3.5rem);
+  letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-size: clamp(1.45rem, 3.2vw, 2.2rem);
+  letter-spacing: -0.02em;
 }
 
 h3 {
-  font-size: clamp(1.05rem, 2.3vw, 1.35rem);
+  font-size: clamp(1.1rem, 2.5vw, 1.45rem);
 }
 
 p {
@@ -282,21 +286,22 @@ p {
   display: inline-flex;
   align-items: center;
   width: fit-content;
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--line));
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: var(--muted);
-  background: var(--surface-2);
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: var(--accent);
+  background: linear-gradient(135deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface) 80%, var(--surface-2)) 100%);
 }
 
 .lead {
-  max-width: 70ch;
+  max-width: 72ch;
   color: var(--muted);
-  font-size: clamp(1.02rem, 2.1vw, 1.18rem);
+  font-size: clamp(1.04rem, 2.2vw, 1.22rem);
+  line-height: 1.6;
 }
 
 .button {
@@ -304,44 +309,70 @@ p {
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
   background: var(--accent);
   color: #fff;
   text-decoration: none;
-  padding: 0.55rem 1rem;
-  font-weight: 700;
-  transition: transform 150ms ease, background-color 150ms ease, color 150ms ease;
+  padding: 0.62rem 1.2rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+  transition: all 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(31, 92, 135, 0.2);
 }
 
 .button:hover {
-  transform: translateY(-1px);
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  box-shadow: 0 4px 12px rgba(31, 92, 135, 0.3);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
 }
 
 .button.ghost {
   background: transparent;
   color: var(--accent);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+.button.ghost:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  box-shadow: none;
 }
 
 .button.danger {
-  background: #7e1616;
-  border-color: #7e1616;
+  background: #d42c2c;
+  border-color: #d42c2c;
+  box-shadow: 0 2px 8px rgba(212, 44, 44, 0.2);
+}
+
+.button.danger:hover {
+  background: #b91e1e;
+  border-color: #b91e1e;
+  box-shadow: 0 4px 12px rgba(212, 44, 44, 0.3);
 }
 
 .hero-panel {
   position: relative;
   overflow: hidden;
+  background: linear-gradient(135deg, rgba(31, 92, 135, 0.04) 0%, rgba(31, 92, 135, 0.02) 100%);
 }
 
 .hero-panel::after {
   content: "";
   position: absolute;
-  width: 220px;
-  height: 220px;
-  right: -100px;
-  top: -100px;
+  width: 240px;
+  height: 240px;
+  right: -120px;
+  top: -120px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 12%, transparent) 0%, transparent 70%);
 }
 
 .hero-panel > * {
@@ -359,21 +390,32 @@ p {
 
 .project-item {
   border: 1px solid var(--line);
-  background: var(--surface-2);
+  background: linear-gradient(135deg, var(--surface) 0%, color-mix(in srgb, var(--surface-2) 60%, var(--surface)) 100%);
   border-radius: var(--radius-md);
-  padding: var(--space-3);
+  padding: var(--space-4);
   min-height: 160px;
+  transition: all 240ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 1px 2px rgba(14, 28, 45, 0.04);
+}
+
+.project-item:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+  box-shadow: 0 4px 12px rgba(14, 28, 45, 0.1);
+  transform: translateY(-4px);
 }
 
 .tag {
   display: inline-flex;
   align-self: flex-start;
-  border-radius: 999px;
-  padding: 0.22rem 0.56rem;
+  border-radius: 6px;
+  padding: 0.28rem 0.68rem;
   font-size: 0.73rem;
   font-weight: 700;
-  background: color-mix(in srgb, var(--accent) 16%, #fff);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, #fff) 0%, color-mix(in srgb, var(--accent) 8%, #fff) 100%);
   color: var(--accent-strong);
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .contact-line {
@@ -382,27 +424,28 @@ p {
 }
 
 .muted-box {
-  border: 1px dashed var(--line);
+  border: 2px dashed var(--line);
   border-radius: var(--radius-md);
-  background: var(--surface-2);
-  padding: var(--space-3);
+  background: linear-gradient(135deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface) 90%, var(--surface-2)) 100%);
+  padding: var(--space-4);
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-3);
   color: var(--muted);
 }
 
 .flash {
   border-radius: var(--radius-md);
-  border: 1px solid color-mix(in srgb, var(--accent) 38%, #fff);
-  background: color-mix(in srgb, var(--accent) 10%, #fff);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, #fff);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, #fff) 0%, color-mix(in srgb, var(--accent) 6%, #fff) 100%);
   color: var(--text);
-  padding: 0.75rem 0.9rem;
+  padding: 0.85rem 1rem;
   font-weight: 600;
+  font-size: 0.95rem;
 }
 
 .flash.error {
-  background: var(--danger-bg);
-  border-color: color-mix(in srgb, var(--danger) 26%, #fff);
+  background: linear-gradient(135deg, #fce8e8 0%, #fde8e8 100%);
+  border-color: color-mix(in srgb, var(--danger) 30%, #fff);
   color: var(--danger);
 }
 
@@ -419,8 +462,10 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.3px;
 }
 
 .check {
@@ -435,12 +480,22 @@ input,
 select,
 textarea {
   width: 100%;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--line);
   border-radius: var(--radius-md);
   background: #fff;
   color: var(--text);
-  padding: 0.62rem 0.72rem;
+  padding: 0.7rem 0.85rem;
   font: 400 0.96rem/1.45 var(--font-body);
+  transition: all 180ms ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 input[type="checkbox"] {
@@ -487,43 +542,228 @@ textarea[name="sections-json"] {
 
 .error-summary h2 {
   font-size: 1rem;
+  margin-bottom: 0.5rem;
 }
 
 .error-summary ul {
-  margin: 0.2rem 0 0;
-  padding-left: 1.1rem;
+  margin: 0;
+  padding-left: 1.4rem;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.error-summary li {
+  font-size: 0.9rem;
+}
+
+.error-summary li a {
+  color: var(--danger);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.error-summary li a:hover {
+  color: var(--accent-strong);
+  text-decoration-line: underline;
 }
 
 .mode-switch {
   display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.2rem;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  padding: 0.3rem;
   background: var(--surface-2);
-  gap: 0.25rem;
+  gap: 0.3rem;
 }
 
 .mode-switch button {
   border: 0;
-  border-radius: 999px;
-  padding: 0.4rem 0.8rem;
-  font-size: 0.85rem;
+  border-radius: 6px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.86rem;
   font-weight: 700;
   background: transparent;
   color: var(--muted);
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.mode-switch button:hover {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
 }
 
 .mode-switch .active {
   background: #fff;
-  color: var(--accent-strong);
+  color: var(--accent);
   border: 1px solid var(--line);
+  box-shadow: 0 2px 4px rgba(31, 92, 135, 0.12);
 }
 
 .section-frame {
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--surface-2) 0%, color-mix(in srgb, var(--surface) 95%, var(--surface-2)) 100%);
+  padding: var(--space-3);
+  transition: all 200ms ease;
+}
+
+.section-frame.section-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.section-frame:has(> .check input:checked) {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 3%, var(--surface-2)) 0%, color-mix(in srgb, var(--accent) 1%, var(--surface)) 100%);
+}
+
+.editor-header {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: var(--space-3) 0;
+  margin: calc(var(--space-3) * -1) 0 var(--space-3) 0;
+  z-index: 50;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editor-header h2 {
+  margin: 0;
+  flex: 1;
+}
+
+.editor-mode-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-top: 0.35rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.section-info {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  padding: 0.25rem 0.55rem;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.section-error-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--danger);
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.action-bar {
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) calc(var(--space-3) * -1) calc(var(--space-3) * -1) calc(var(--space-3) * -1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  z-index: 40;
+  box-shadow: 0 -2px 8px rgba(14, 28, 45, 0.06);
+}
+
+.action-bar-actions {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+.auto-save-status {
+  color: var(--muted);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.auto-save-status.saved::before {
+  content: "✓";
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.global-settings {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
   background: var(--surface-2);
-  padding: 0.9rem;
+  padding: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.global-settings summary {
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.global-settings summary::marker {
+  color: var(--accent);
+}
+
+.global-settings[open] {
+  background: var(--surface);
+}
+
+.global-settings-fields {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+
+.review-modal-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.4rem 0;
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.review-modal-trigger:hover {
+  color: var(--accent-strong);
 }
 
 .review-grid {
@@ -595,25 +835,30 @@ pre {
 .theme-swiss {
   --font-body: "Helvetica Neue", "Nimbus Sans", "Arial Nova", sans-serif;
   --font-display: "Helvetica Neue", "Nimbus Sans", "Arial Nova", sans-serif;
-  --bg: #f2f5f7;
+  --bg: #f1f3f6;
   --surface: #ffffff;
-  --surface-2: #f7fafc;
-  --text: #14202d;
-  --muted: #57697d;
-  --line: #d1dbe6;
+  --surface-2: #f8f9fb;
+  --text: #11192b;
+  --muted: #56677a;
+  --line: #cbd6e3;
   --accent: #1a5f9c;
-  --accent-strong: #12406a;
-  --radius-lg: 8px;
-  --radius-md: 6px;
+  --accent-strong: #0d3d63;
+  --radius-lg: 12px;
+  --radius-md: 8px;
 }
 
 .theme-swiss .page-header {
-  border-left: 8px solid var(--accent);
+  border-left: 5px solid var(--accent);
+  padding-left: 1rem;
+}
+
+.theme-swiss .button {
+  border-radius: 6px;
 }
 
 .theme-swiss .eyebrow,
 .theme-swiss .tag {
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .theme-bauhaus {
@@ -622,44 +867,55 @@ pre {
   --bg: #fcf4df;
   --surface: #fff8ea;
   --surface-2: #fffdf7;
-  --text: #141414;
-  --muted: #4b4b4b;
-  --line: #1d1d1d;
-  --accent: #165c9d;
-  --accent-strong: #0f3f6d;
-  --radius-lg: 5px;
-  --radius-md: 5px;
+  --text: #0d0d0d;
+  --muted: #434343;
+  --line: #1a1a1a;
+  --accent: #1a6db5;
+  --accent-strong: #0d3f6f;
+  --radius-lg: 4px;
+  --radius-md: 4px;
 }
 
 .theme-bauhaus .panel {
   border-width: 2px;
-  box-shadow: 7px 7px 0 #111;
-}
-
-.theme-bauhaus .page-header {
-  background: linear-gradient(150deg, #f7e4ad 0 58%, #1d4e89 58% 78%, #f7f7f7 78%);
-}
-
-.theme-bauhaus .hero-panel {
-  background: linear-gradient(132deg, #fff 0 70%, #df3f30 70%);
+  box-shadow: 6px 6px 0 rgba(26, 26, 26, 0.15);
+  border-color: #000;
 }
 
 .theme-bauhaus .button {
-  background: #df3f30;
-  border-color: #df3f30;
+  background: #e63946;
+  border-color: #000;
+  border-width: 2px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.1);
+  border-radius: 2px;
+}
+
+.theme-bauhaus .button:hover {
+  background: #d62828;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.15);
+}
+
+.theme-bauhaus .page-header {
+  background: linear-gradient(135deg, #f7e4ad 0%, #1a6db5 60%, #f0f0f0 100%);
+  border-left: 6px solid #000;
+  color: #000;
+}
+
+.theme-bauhaus .hero-panel {
+  background: linear-gradient(125deg, #fff8ea 0%, #e63946 65%, #e63946 100%);
 }
 
 .theme-brutalist {
   --font-body: "Arial", "Helvetica", sans-serif;
   --font-display: "Arial Black", "Impact", sans-serif;
-  --bg: #ececec;
+  --bg: #e0e0e0;
   --surface: #ffffff;
   --surface-2: #ffffff;
   --text: #000000;
-  --muted: #1a1a1a;
+  --muted: #333333;
   --line: #000000;
-  --accent: #ff2b2b;
-  --accent-strong: #910c0c;
+  --accent: #ff1744;
+  --accent-strong: #d01040;
   --radius-lg: 0;
   --radius-md: 0;
 }
@@ -667,60 +923,100 @@ pre {
 .theme-brutalist .panel {
   border: 3px solid #000;
   box-shadow: none;
+  background: #fff;
+}
+
+.theme-brutalist .project-item {
+  border: 3px solid #000;
+  background: #fff;
 }
 
 .theme-brutalist .button {
   border-radius: 0;
-  border-width: 2px;
+  border-width: 3px;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
+  font-weight: 900;
+  box-shadow: 5px 5px 0 #000;
+}
+
+.theme-brutalist .button:hover {
+  box-shadow: 8px 8px 0 #000;
+  background: #ffeb3b;
+  color: #000;
+  border-color: #000;
 }
 
 .theme-brutalist .page-header,
 .theme-brutalist .hero-panel {
-  background: #fff200;
+  background: #ffeb3b;
+  border: 3px solid #000;
+}
+
+.theme-brutalist .eyebrow {
+  background: #000;
+  color: #fff;
+  border: none;
+  text-transform: uppercase;
+  font-weight: 900;
 }
 
 .theme-warm-craft {
   --font-body: "Palatino Linotype", "Book Antiqua", "Garamond", serif;
   --font-display: "Optima", "Palatino Linotype", serif;
-  --bg: #f4ecdf;
-  --surface: #fff8ef;
-  --surface-2: #fef5e8;
-  --text: #3c2b1f;
-  --muted: #6f5849;
-  --line: #cbb49c;
-  --accent: #7d4a2f;
-  --accent-strong: #563320;
-  --radius-lg: 20px;
-  --radius-md: 14px;
+  --bg: #f5ede4;
+  --surface: #faf7f0;
+  --surface-2: #fef8f2;
+  --text: #3a2817;
+  --muted: #6d5445;
+  --line: #dcc9b8;
+  --accent: #8b5a3c;
+  --accent-strong: #5c3a23;
+  --radius-lg: 24px;
+  --radius-md: 16px;
 }
 
 .theme-warm-craft .panel {
-  box-shadow: 0 14px 28px rgba(71, 46, 31, 0.12);
+  box-shadow: 0 8px 24px rgba(90, 58, 35, 0.12), 0 2px 4px rgba(90, 58, 35, 0.06);
+  background: linear-gradient(135deg, #faf7f0 0%, #fef8f2 100%);
+}
+
+.theme-warm-craft .project-item {
+  background: linear-gradient(135deg, #faf7f0 0%, #fef8f2 100%);
+  border-color: #dcc9b8;
+}
+
+.theme-warm-craft .button {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(139, 90, 60, 0.2);
 }
 
 .theme-warm-craft .page-header {
-  background: linear-gradient(180deg, #fffdf6, #fff4e3);
+  background: linear-gradient(180deg, #fffbf5 0%, #faf1e4 100%);
+}
+
+.theme-warm-craft .hero-panel {
+  background: linear-gradient(135deg, #fffbf5 0%, #faf1e4 100%);
 }
 
 .theme-admin {
   --font-body: "Avenir Next", "Segoe UI", sans-serif;
   --font-display: "Avenir Next", "Segoe UI", sans-serif;
-  --bg: #f2f4f8;
+  --bg: #f0f4f9;
   --surface: #ffffff;
-  --surface-2: #f7f9fc;
-  --text: #1a2533;
-  --muted: #58667a;
-  --line: #cfdae7;
-  --accent: #0f6b77;
-  --accent-strong: #09444c;
-  --radius-lg: 14px;
-  --radius-md: 10px;
+  --surface-2: #f6f9fd;
+  --text: #15202b;
+  --muted: #546d7e;
+  --line: #c5d3e0;
+  --accent: #0f7e8c;
+  --accent-strong: #094e54;
+  --radius-lg: 12px;
+  --radius-md: 8px;
 }
 
 .theme-admin .page-header {
-  border-left: 6px solid var(--accent);
+  border-left: 4px solid var(--accent);
+  padding-left: 0.8rem;
 }
 
 @media (min-width: 760px) {
@@ -1012,22 +1308,29 @@ export const AdminPage = ({ portfolio, message, isError, formValues, errors, rev
           <a class="button ghost" href="/api/portfolio" target="_blank" rel="noreferrer">
             View API JSON
           </a>
+          {review && (
+            <a class="review-modal-trigger" href="#review" title="Compare draft vs published">
+              Compare draft
+            </a>
+          )}
         </nav>
 
         <header class="panel page-header stack">
           <p class="eyebrow">Secure editor</p>
           <h1>Portfolio admin</h1>
-          <p class="lead">Edit content with structured controls or advanced JSON. Save your draft, review changes, then publish.</p>
+          <p class="lead">Edit your portfolio content. Save changes as draft, review, then publish live.</p>
         </header>
 
         {message ? <div class={`flash${isError ? ' error' : ''}`}>{message}</div> : null}
 
         {errors && errors.length > 0 ? (
           <section class="panel error-summary stack" role="alert" aria-live="polite">
-            <h2>Fix the following fields</h2>
+            <h2>Issues to fix ({errors.length})</h2>
             <ul>
               {errors.map((error, index) => (
-                <li key={`${error.field}-${index}`}>{error.message}</li>
+                <li key={`${error.field}-${index}`}>
+                  <a href={`#${error.field}`}>{error.message}</a>
+                </li>
               ))}
             </ul>
           </section>
@@ -1038,246 +1341,255 @@ export const AdminPage = ({ portfolio, message, isError, formValues, errors, rev
         <form method="post" action="/admin/save" class="panel stack">
           <input type="hidden" name="sections-mode-current" value={formValues.sectionsMode} />
 
-          <div class="row">
+          <div class="editor-header">
             <h2>Draft editor</h2>
             {modeSwitch(formValues.sectionsMode)}
           </div>
+          <p class="editor-mode-hint">
+            {formValues.sectionsMode === 'structured'
+              ? 'Guided editing with field-by-field validation. Switch to JSON for advanced customization.'
+              : 'Raw JSON editing for power users. Switch to Structured for guided field editing.'}
+          </p>
 
-          <div class="field">
-            <label class="label" for="title">
-              Title
-            </label>
-            <input
-              id="title"
-              name="title"
-              type="text"
-              required
-              value={formValues.title}
-              aria-invalid={titleError ? 'true' : undefined}
-              aria-describedby={titleError ? 'title-error' : undefined}
-            />
-            <FieldError id="title-error" message={titleError} />
-            {!titleError ? <p class="field-hint">Displayed in the header and browser title.</p> : null}
-          </div>
-
-          <div class="field">
-            <label class="label" for="description">
-              Description
-            </label>
-            <textarea
-              id="description"
-              name="description"
-              required
-              aria-invalid={descriptionError ? 'true' : undefined}
-              aria-describedby={descriptionError ? 'description-error' : undefined}
-            >
-              {formValues.description}
-            </textarea>
-            <FieldError id="description-error" message={descriptionError} />
-            {!descriptionError ? <p class="field-hint">One concise paragraph introducing your work.</p> : null}
-          </div>
-
-          <div class="field">
-            <label class="label" for="theme">
-              Default theme
-            </label>
-            <select
-              id="theme"
-              name="theme"
-              required
-              aria-invalid={themeError ? 'true' : undefined}
-              aria-describedby={themeError ? 'theme-error' : 'theme-hint'}
-            >
-              {themeCatalog.map((theme) => (
-                <option value={theme.id} selected={formValues.theme === theme.id}>
-                  {theme.name}
-                </option>
-              ))}
-            </select>
-            <FieldError id="theme-error" message={themeError} />
-            {!themeError ? (
-              <p class="field-hint" id="theme-hint">
-                Pick a curated visual language for your public portfolio.
-              </p>
-            ) : null}
-            <p class="field-hint">{themeCatalog.find((theme) => theme.id === formValues.theme)?.note ?? 'Curated theme.'}</p>
-          </div>
-
-          {formValues.sectionsMode === 'structured' ? (
-            <section class="stack" aria-label="Structured section editor">
-              <article class="section-frame stack">
-                <label class="check" for="hero-enabled">
-                  <input
-                    id="hero-enabled"
-                    type="checkbox"
-                    name="hero-enabled"
-                    value="on"
-                    checked={formValues.heroEnabled}
-                  />
-                  Include hero section
+          <details class="global-settings" open>
+            <summary>Portfolio settings</summary>
+            <div class="global-settings-fields">
+              <div class="field">
+                <label class="label" for="title">
+                  Portfolio title
                 </label>
+                <input
+                  id="title"
+                  name="title"
+                  type="text"
+                  required
+                  value={formValues.title}
+                  aria-invalid={titleError ? 'true' : undefined}
+                  aria-describedby={titleError ? 'title-error' : 'title-hint'}
+                />
+                <FieldError id="title-error" message={titleError} />
+                {!titleError ? <p class="field-hint" id="title-hint">Displayed in header and browser title.</p> : null}
+              </div>
 
-                <div class="field">
-                  <label class="label" for="hero-eyebrow">
-                    Hero eyebrow
-                  </label>
-                  <input id="hero-eyebrow" name="hero-eyebrow" type="text" value={formValues.heroEyebrow} />
-                </div>
-
-                <div class="field">
-                  <label class="label" for="hero-heading">
-                    Hero heading
-                  </label>
-                  <input
-                    id="hero-heading"
-                    name="hero-heading"
-                    type="text"
-                    value={formValues.heroHeading}
-                    aria-invalid={heroHeadingError ? 'true' : undefined}
-                    aria-describedby={heroHeadingError ? 'hero-heading-error' : undefined}
-                  />
-                  <FieldError id="hero-heading-error" message={heroHeadingError} />
-                </div>
-
-                <div class="field">
-                  <label class="label" for="hero-subheading">
-                    Hero subheading
-                  </label>
-                  <textarea
-                    id="hero-subheading"
-                    name="hero-subheading"
-                    aria-invalid={heroSubheadingError ? 'true' : undefined}
-                    aria-describedby={heroSubheadingError ? 'hero-subheading-error' : undefined}
-                  >
-                    {formValues.heroSubheading}
-                  </textarea>
-                  <FieldError id="hero-subheading-error" message={heroSubheadingError} />
-                </div>
-
-                <div class="field">
-                  <label class="label" for="hero-cta-label">
-                    Hero CTA label
-                  </label>
-                  <input id="hero-cta-label" name="hero-cta-label" type="text" value={formValues.heroCtaLabel} />
-                </div>
-
-                <div class="field">
-                  <label class="label" for="hero-cta-href">
-                    Hero CTA href
-                  </label>
-                  <input
-                    id="hero-cta-href"
-                    name="hero-cta-href"
-                    type="text"
-                    value={formValues.heroCtaHref}
-                    aria-invalid={heroCtaHrefError ? 'true' : undefined}
-                    aria-describedby={heroCtaHrefError ? 'hero-cta-href-error' : undefined}
-                  />
-                  <FieldError id="hero-cta-href-error" message={heroCtaHrefError} />
-                </div>
-              </article>
-
-              <article class="section-frame stack">
-                <label class="check" for="projects-enabled">
-                  <input
-                    id="projects-enabled"
-                    type="checkbox"
-                    name="projects-enabled"
-                    value="on"
-                    checked={formValues.projectsEnabled}
-                  />
-                  Include projects section
+              <div class="field">
+                <label class="label" for="description">
+                  Portfolio description
                 </label>
+                <textarea
+                  id="description"
+                  name="description"
+                  required
+                  aria-invalid={descriptionError ? 'true' : undefined}
+                  aria-describedby={descriptionError ? 'description-error' : 'description-hint'}
+                >
+                  {formValues.description}
+                </textarea>
+                <FieldError id="description-error" message={descriptionError} />
+                {!descriptionError ? <p class="field-hint" id="description-hint">One paragraph introducing your work and expertise.</p> : null}
+              </div>
 
-                <div class="field">
-                  <label class="label" for="projects-heading">
-                    Projects heading
-                  </label>
-                  <input
-                    id="projects-heading"
-                    name="projects-heading"
-                    type="text"
-                    value={formValues.projectsHeading}
-                    aria-invalid={projectsHeadingError ? 'true' : undefined}
-                    aria-describedby={projectsHeadingError ? 'projects-heading-error' : undefined}
-                  />
-                  <FieldError id="projects-heading-error" message={projectsHeadingError} />
-                </div>
-
-                <div class="field">
-                  <label class="label" for="projects-items">
-                    Projects items
-                  </label>
-                  <textarea
-                    id="projects-items"
-                    name="projects-items"
-                    aria-invalid={projectsItemsError ? 'true' : undefined}
-                    aria-describedby={projectsItemsError ? 'projects-items-error' : 'projects-items-hint'}
-                  >
-                    {formValues.projectsItemsText}
-                  </textarea>
-                  <FieldError id="projects-items-error" message={projectsItemsError} />
-                  {!projectsItemsError ? (
-                    <p class="field-hint" id="projects-items-hint">
-                      {projectsHint}
-                    </p>
-                  ) : null}
-                </div>
-              </article>
-
-              <article class="section-frame stack">
-                <label class="check" for="contact-enabled">
-                  <input
-                    id="contact-enabled"
-                    type="checkbox"
-                    name="contact-enabled"
-                    value="on"
-                    checked={formValues.contactEnabled}
-                  />
-                  Include contact section
+              <div class="field">
+                <label class="label" for="theme">
+                  Visual theme
                 </label>
+                <select
+                  id="theme"
+                  name="theme"
+                  required
+                  aria-invalid={themeError ? 'true' : undefined}
+                  aria-describedby={themeError ? 'theme-error' : 'theme-hint'}
+                >
+                  {themeCatalog.map((theme) => (
+                    <option value={theme.id} selected={formValues.theme === theme.id}>
+                      {theme.name}
+                    </option>
+                  ))}
+                </select>
+                <FieldError id="theme-error" message={themeError} />
+                {!themeError ? (
+                  <p class="field-hint" id="theme-hint">
+                    {themeCatalog.find((theme) => theme.id === formValues.theme)?.note ?? 'Pick a curated visual language.'}
+                  </p>
+                ) : null}
+              </div>
+            </div>
+          </details>
 
-                <div class="field">
-                  <label class="label" for="contact-heading">
-                    Contact heading
-                  </label>
-                  <input
-                    id="contact-heading"
-                    name="contact-heading"
-                    type="text"
-                    value={formValues.contactHeading}
-                    aria-invalid={contactHeadingError ? 'true' : undefined}
-                    aria-describedby={contactHeadingError ? 'contact-heading-error' : undefined}
-                  />
-                  <FieldError id="contact-heading-error" message={contactHeadingError} />
-                </div>
+           {formValues.sectionsMode === 'structured' ? (
+             <section class="stack" aria-label="Structured section editor">
+               <article class="section-frame stack">
+                 <label class="check" for="hero-enabled">
+                   <input
+                     id="hero-enabled"
+                     type="checkbox"
+                     name="hero-enabled"
+                     value="on"
+                     checked={formValues.heroEnabled}
+                   />
+                   Include hero section
+                 </label>
 
-                <div class="field">
-                  <label class="label" for="contact-email">
-                    Contact email
-                  </label>
-                  <input
-                    id="contact-email"
-                    name="contact-email"
-                    type="email"
-                    value={formValues.contactEmail}
-                    aria-invalid={contactEmailError ? 'true' : undefined}
-                    aria-describedby={contactEmailError ? 'contact-email-error' : undefined}
-                  />
-                  <FieldError id="contact-email-error" message={contactEmailError} />
-                </div>
+                 <div class="field">
+                   <label class="label" for="hero-eyebrow">
+                     Hero eyebrow
+                   </label>
+                   <input id="hero-eyebrow" name="hero-eyebrow" type="text" value={formValues.heroEyebrow} />
+                 </div>
 
-                <div class="field">
-                  <label class="label" for="contact-note">
-                    Contact note
-                  </label>
-                  <textarea id="contact-note" name="contact-note">
-                    {formValues.contactNote}
-                  </textarea>
-                </div>
-              </article>
-            </section>
-          ) : (
+                 <div class="field">
+                   <label class="label" for="hero-heading">
+                     Hero heading
+                   </label>
+                   <input
+                     id="hero-heading"
+                     name="hero-heading"
+                     type="text"
+                     value={formValues.heroHeading}
+                     aria-invalid={heroHeadingError ? 'true' : undefined}
+                     aria-describedby={heroHeadingError ? 'hero-heading-error' : undefined}
+                   />
+                   <FieldError id="hero-heading-error" message={heroHeadingError} />
+                 </div>
+
+                 <div class="field">
+                   <label class="label" for="hero-subheading">
+                     Hero subheading
+                   </label>
+                   <textarea
+                     id="hero-subheading"
+                     name="hero-subheading"
+                     aria-invalid={heroSubheadingError ? 'true' : undefined}
+                     aria-describedby={heroSubheadingError ? 'hero-subheading-error' : undefined}
+                   >
+                     {formValues.heroSubheading}
+                   </textarea>
+                   <FieldError id="hero-subheading-error" message={heroSubheadingError} />
+                 </div>
+
+                 <div class="field">
+                   <label class="label" for="hero-cta-label">
+                     Hero CTA label
+                   </label>
+                   <input id="hero-cta-label" name="hero-cta-label" type="text" value={formValues.heroCtaLabel} />
+                 </div>
+
+                 <div class="field">
+                   <label class="label" for="hero-cta-href">
+                     Hero CTA href
+                   </label>
+                   <input
+                     id="hero-cta-href"
+                     name="hero-cta-href"
+                     type="text"
+                     value={formValues.heroCtaHref}
+                     aria-invalid={heroCtaHrefError ? 'true' : undefined}
+                     aria-describedby={heroCtaHrefError ? 'hero-cta-href-error' : undefined}
+                   />
+                   <FieldError id="hero-cta-href-error" message={heroCtaHrefError} />
+                 </div>
+               </article>
+
+               <article class="section-frame stack">
+                 <label class="check" for="projects-enabled">
+                   <input
+                     id="projects-enabled"
+                     type="checkbox"
+                     name="projects-enabled"
+                     value="on"
+                     checked={formValues.projectsEnabled}
+                   />
+                   Include projects section
+                 </label>
+
+                 <div class="field">
+                   <label class="label" for="projects-heading">
+                     Projects heading
+                   </label>
+                   <input
+                     id="projects-heading"
+                     name="projects-heading"
+                     type="text"
+                     value={formValues.projectsHeading}
+                     aria-invalid={projectsHeadingError ? 'true' : undefined}
+                     aria-describedby={projectsHeadingError ? 'projects-heading-error' : undefined}
+                   />
+                   <FieldError id="projects-heading-error" message={projectsHeadingError} />
+                 </div>
+
+                 <div class="field">
+                   <label class="label" for="projects-items">
+                     Projects items
+                   </label>
+                   <textarea
+                     id="projects-items"
+                     name="projects-items"
+                     aria-invalid={projectsItemsError ? 'true' : undefined}
+                     aria-describedby={projectsItemsError ? 'projects-items-error' : 'projects-items-hint'}
+                   >
+                     {formValues.projectsItemsText}
+                   </textarea>
+                   <FieldError id="projects-items-error" message={projectsItemsError} />
+                   {!projectsItemsError ? (
+                     <p class="field-hint" id="projects-items-hint">
+                       {projectsHint}
+                     </p>
+                   ) : null}
+                 </div>
+               </article>
+
+               <article class="section-frame stack">
+                 <label class="check" for="contact-enabled">
+                   <input
+                     id="contact-enabled"
+                     type="checkbox"
+                     name="contact-enabled"
+                     value="on"
+                     checked={formValues.contactEnabled}
+                   />
+                   Include contact section
+                 </label>
+
+                 <div class="field">
+                   <label class="label" for="contact-heading">
+                     Contact heading
+                   </label>
+                   <input
+                     id="contact-heading"
+                     name="contact-heading"
+                     type="text"
+                     value={formValues.contactHeading}
+                     aria-invalid={contactHeadingError ? 'true' : undefined}
+                     aria-describedby={contactHeadingError ? 'contact-heading-error' : undefined}
+                   />
+                   <FieldError id="contact-heading-error" message={contactHeadingError} />
+                 </div>
+
+                 <div class="field">
+                   <label class="label" for="contact-email">
+                     Contact email
+                   </label>
+                   <input
+                     id="contact-email"
+                     name="contact-email"
+                     type="email"
+                     value={formValues.contactEmail}
+                     aria-invalid={contactEmailError ? 'true' : undefined}
+                     aria-describedby={contactEmailError ? 'contact-email-error' : undefined}
+                   />
+                   <FieldError id="contact-email-error" message={contactEmailError} />
+                 </div>
+
+                 <div class="field">
+                   <label class="label" for="contact-note">
+                     Contact note
+                   </label>
+                   <textarea id="contact-note" name="contact-note">
+                     {formValues.contactNote}
+                   </textarea>
+                 </div>
+               </article>
+             </section>
+           ) : (
             <section class="stack" aria-label="Advanced JSON editor">
               <div class="field">
                 <label class="label" for="sections-json">
@@ -1338,8 +1650,8 @@ export const AdminPage = ({ portfolio, message, isError, formValues, errors, rev
         </form>
 
         <section class="panel stack">
-          <h2>Publish</h2>
-          <p class="subtle">Review your draft summary above, then publish. Publishing copies draft JSON and clears edge cache for HTML and API routes.</p>
+          <h2>Publish to live</h2>
+          <p class="subtle">Your draft is ready to publish. Changes will be visible immediately on your public portfolio.</p>
           <form method="post" action="/admin/publish" class="row">
             <button class="button danger" type="submit">
               Publish live
@@ -1347,28 +1659,22 @@ export const AdminPage = ({ portfolio, message, isError, formValues, errors, rev
           </form>
           <div class="preview-links">
             <a href="/" target="_blank" rel="noreferrer">
-              Open public page
+              View public portfolio
             </a>
             <a href="/api/portfolio" target="_blank" rel="noreferrer">
-              Open public API
+              View API response
             </a>
           </div>
         </section>
 
-        <section class="panel stack">
-          <h2>Section inventory</h2>
-          <ul class="key-value">
-            {sectionTypes.map((item) => {
-              const count = portfolio.sections.filter((section) => section.type === item.type).length
-              return (
-                <li key={item.type}>
-                  <span class="key">{item.label}:</span>
-                  <span>{count}</span>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
+        <div class="action-bar">
+          <div class="action-bar-actions">
+            <button class="button" type="submit" name="intent" value="save" form="admin-form">
+              Save draft
+            </button>
+          </div>
+          <span class="auto-save-status saved">Saved on submit</span>
+        </div>
       </main>
     </Layout>
   )
