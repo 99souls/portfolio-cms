@@ -3,7 +3,7 @@ import { jsxRenderer } from 'hono/jsx-renderer'
 import { requireBasicAuth } from './auth'
 import { routes } from './routes'
 
-type WorkerBindings = {
+export type WorkerBindings = {
   PORTFOLIO_KV: KVNamespace
   ADMIN_PASSWORD: string
 }
@@ -18,7 +18,7 @@ export type AppEnv = {
   }
 }
 
-const app = new Hono<AppEnv>()
+export const app = new Hono<AppEnv>()
 
 app.use('*', jsxRenderer())
 

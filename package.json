@@ -4,14 +4,19 @@
   "private": true,
   "scripts": {
     "dev": "wrangler dev",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "typecheck:test": "tsc -p tsconfig.test.json --noEmit",
+    "test": "pnpm run typecheck && pnpm run typecheck:test && pnpm run test:run",
+    "test:run": "tsx --test src/*.test.ts"
   },
   "dependencies": {
     "hono": "^4.10.2",
     "zod": "^3.25.76"
   },
   "devDependencies": {
+    "@types/node": "^24.5.2",
     "@cloudflare/workers-types": "^4.20260317.1",
+    "tsx": "^4.20.6",
     "typescript": "^5.9.2",
     "wrangler": "^4.40.2"
   }
