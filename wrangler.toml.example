@@ -1,0 +1,7 @@
+name = "portfolio-cms"
+main = "src/index.ts"
+compatibility_date = "2026-03-24"
+
+[[kv_namespaces]]
+binding = "PORTFOLIO_KV"
+id = "YOUR_ID_HERE"

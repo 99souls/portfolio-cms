@@ -1,0 +1,3 @@
+- Prefer `pnpm` for package management commands.
+- Do not use `npm` unless explicitly requested.
+- Use `pnpm install`, `pnpm add`, `pnpm remove`, and `pnpm run`.
